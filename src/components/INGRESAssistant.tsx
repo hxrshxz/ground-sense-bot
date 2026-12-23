@@ -58,7 +58,7 @@ import AIResponseRenderer from "./ai-components/AIResponseRenderer";
 import AIResponseRendererV2 from "./ai-components/AIResponseRendererV2";
 const StateDeepDiveCard = React.lazy(() => import("./cards/StateDeepDiveCard"));
 import { PUNJAB_PROFILE } from "@/data/stateGroundwaterData";
-import { GeminiApiService } from "../services/geminiApi";
+import { GroqApiService } from "../services/groqApi";
 import { useChatWebSocket } from "@/hooks/useChatWebSocket";
 import { GroundwaterDataService } from "../services/groundwaterDataService";
 import ChartRenderer from "./charts/echarts/ChartRenderer";
@@ -1218,19 +1218,19 @@ export const INGRESAssistant = ({
   const [isMapAnalysisOpen, setIsMapAnalysisOpen] = useState(false);
 
   const apiKeys = [
-    import.meta.env.VITE_GEMINI_API_KEY || "",
-    import.meta.env.VITE_GEMINI_API_KEY_2 || "",
-    import.meta.env.VITE_GEMINI_API_KEY_3 || "",
+    import.meta.env.VITE_GROQ_API_KEY || "",
+    import.meta.env.VITE_GROQ_API_KEY_2 || "",
+    import.meta.env.VITE_GROQ_API_KEY_3 || "",
   ].filter(Boolean);
   
-  // Persistent GeminiApiService instance to retain conversation history across messages
-  const geminiServiceRef = useRef<GeminiApiService | null>(null);
+  // Persistent GroqApiService instance to retain conversation history across messages
+  const geminiServiceRef = useRef<GroqApiService | null>(null);
   
-  // Initialize GeminiApiService once when apiKeys are available
+  // Initialize GroqApiService once when apiKeys are available
   useEffect(() => {
     if (apiKeys.length > 0 && !geminiServiceRef.current) {
-      geminiServiceRef.current = new GeminiApiService(apiKeys);
-      console.log("[GEMINI] Service initialized with key rotation support");
+      geminiServiceRef.current = new GroqApiService(apiKeys);
+      console.log("[GROQ] Service initialized with key rotation support");
     }
   }, [apiKeys.length]);
   
@@ -2280,7 +2280,7 @@ Your response should sound like it's coming from a knowledgeable human analyst e
       
       if (apiKeys.length > 0) {
         setToast({
-          message: groundTruthContext ? "Data found! Using Gemini for analysis." : "Backend disconnected - using Gemini Cloud fallback",
+          message: groundTruthContext ? "Data found! Using Groq for analysis." : "Backend disconnected - using Groq Cloud fallback",
           type: "info",
           visible: true
         });
@@ -2315,7 +2315,7 @@ Your response should sound like it's coming from a knowledgeable human analyst e
       const offlineResponse = {
         id: Date.now() + 1,
         type: "ai",
-        text: "I'm currently offline (Backend disconnected). Please check your connection or provide a Gemini API Key for cloud fallback.",
+        text: "I'm currently offline (Backend disconnected). Please check your connection or provide a Groq API Key for cloud fallback.",
       };
       setChatHistory((prev) => [...prev, offlineResponse]);
       setIsThinking(false);

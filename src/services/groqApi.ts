@@ -26,18 +26,19 @@ export class GroqApiService {
   private disabledKeys: Set<string> = new Set();
 
   private primaryModel =
-    (import.meta.env.VITE_GROQ_MODEL as string) || "llama-3.3-70b-versatile";
+    (import.meta.env.VITE_GROQ_MODEL as string) || "openai/gpt-oss-120b";
 
-  // Fallback order (verified available Groq models)
+  // Fallback order (current free-tier Groq models; llama-3.x and llama-4-scout
+  // were shut down for free/developer tiers on 2026-07-17 / 2026-08-16)
   private fallbackModels = [
-    "meta-llama/llama-4-scout-17b-16e-instruct",
-    "llama-3.1-8b-instant",
+    "qwen/qwen3.8-27b",
+    "openai/gpt-oss-20b",
   ];
 
-  // Vision-capable model for image analysis
+  // Vision-capable model for image analysis (qwen3.8-27b is multimodal)
   private visionModel =
     (import.meta.env.VITE_GROQ_VISION_MODEL as string) ||
-    "meta-llama/llama-4-scout-17b-16e-instruct";
+    "qwen/qwen3.8-27b";
 
   private triedModels = new Set<string>();
 
